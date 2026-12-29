@@ -1,0 +1,146 @@
+:root {
+  --ink: #1d2a4d;
+  --soft: #5b6684;
+  --line: #cfd9ea;
+  --margin: #d9576b;
+  --paper: #fffefa;
+  --desk: #e6ecf5;
+  --row: 1.9rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--desk);
+  color: var(--ink);
+  font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+header { max-width: 1120px; margin: 0 auto; padding: 2rem 1.25rem 1.25rem; }
+h1 { margin: 0; font: 700 2.1rem/1.1 Georgia, serif; }
+header p { margin: .35rem 0 0; color: var(--soft); }
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.panel { position: sticky; top: 1.25rem; }
+
+.drop {
+  display: block;
+  padding: 1.1rem;
+  border: 2px dashed #9db0d0;
+  border-radius: 8px;
+  background: #f5f8fd;
+  cursor: pointer;
+}
+.drop:hover, .drop.over { border-color: var(--ink); background: #fff; }
+.drop:focus-within { outline: 3px solid #7f9be0; outline-offset: 2px; }
+.drop.ready { border-style: solid; }
+.drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.drop strong, .drop span { display: block; overflow-wrap: anywhere; }
+.drop span { color: var(--soft); font-size: .9rem; }
+
+fieldset { border: 0; margin: 1.25rem 0 0; padding: 0; min-width: 0; }
+fieldset:disabled { opacity: .5; }
+fieldset > label { font-weight: 600; }
+
+textarea {
+  width: 100%;
+  margin-top: .35rem;
+  padding: .7rem;
+  border: 1px solid #9db0d0;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+.marks { display: flex; gap: .5rem; margin: .75rem 0; }
+.marks label { flex: 1; }
+.marks input { position: absolute; opacity: 0; }
+.marks span {
+  display: block;
+  padding: .5rem;
+  border: 1px solid #9db0d0;
+  border-radius: 8px;
+  background: #fff;
+  text-align: center;
+  cursor: pointer;
+}
+.marks input:checked + span { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+
+#submit {
+  width: 100%;
+  padding: .75rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+#submit:hover { background: #2c3d6c; }
+
+textarea:focus-visible, button:focus-visible, .marks input:focus-visible + span, summary:focus-visible {
+  outline: 3px solid #7f9be0;
+  outline-offset: 2px;
+}
+
+.message { min-height: 1.5rem; margin: .75rem 0 0; color: #b0273d; }
+
+/* The answer looks like a ruled exam sheet with a red margin. */
+.sheet {
+  min-height: 60vh;
+  padding: var(--row) 1.75rem var(--row) 4.25rem;
+  background:
+    linear-gradient(90deg, transparent 3.2rem, var(--margin) 3.2rem, var(--margin) calc(3.2rem + 2px), transparent calc(3.2rem + 2px)),
+    repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--line) calc(var(--row) - 1px) var(--row)),
+    var(--paper);
+  box-shadow: 0 1px 3px #1d2a4d33;
+  line-height: var(--row);
+}
+.sheet p, .sheet h2 { margin: 0; }
+.empty { color: var(--soft); }
+
+article { margin-bottom: calc(var(--row) * 2); }
+article h2 { font: 700 1.15rem/var(--row) Georgia, serif; overflow-wrap: anywhere; }
+.worth { color: var(--margin); font-weight: 600; }
+.text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.text.missing { font-weight: 600; }
+
+.page {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #2450b8;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+summary { cursor: pointer; font-weight: 600; }
+details p { padding-bottom: var(--row); color: var(--soft); overflow-wrap: anywhere; }
+
+@media (max-width: 800px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  .panel { position: static; }
+  .sheet {
+    padding-left: 2.25rem;
+    padding-right: 1rem;
+    background:
+      linear-gradient(90deg, transparent 1.4rem, var(--margin) 1.4rem, var(--margin) calc(1.4rem + 1px), transparent calc(1.4rem + 1px)),
+      repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--line) calc(var(--row) - 1px) var(--row)),
+      var(--paper);
+  }
+}

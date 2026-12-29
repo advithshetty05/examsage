@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExamSage</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>ExamSage</h1>
+    <p>Exam answers from your own notes, with page numbers.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-label="Your notes and question">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="application/pdf,.pdf">
+        <strong id="file-name">Choose your notes</strong>
+        <span id="file-info">PDF with typed text, up to 20 MB</span>
+      </label>
+
+      <form id="form">
+        <fieldset id="fields" disabled>
+          <label for="question">Question</label>
+          <textarea id="question" rows="4" maxlength="500" required
+            placeholder="Explain normalization with an example"></textarea>
+
+          <div class="marks" role="radiogroup" aria-label="Marks">
+            <label><input type="radio" name="marks" value="5" checked><span>5 marks</span></label>
+            <label><input type="radio" name="marks" value="10"><span>10 marks</span></label>
+          </div>
+
+          <button type="submit" id="submit">Write answer</button>
+        </fieldset>
+      </form>
+      <p class="message" id="message" role="alert"></p>
+    </section>
+
+    <section class="sheet" aria-label="Answer" aria-live="polite">
+      <p class="empty" id="empty">Add your notes, then ask a question. Your answer will be written here.</p>
+      <div id="answers"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

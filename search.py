@@ -7,10 +7,10 @@ from read_pdf import read_chunks
 RESULTS = 3
 
 
-def build_index(chunks):
+def build_index(chunks, name="notes"):
     """Store every piece in ChromaDB, which turns each one into an embedding."""
     collection = chromadb.EphemeralClient().create_collection(
-        "notes", metadata={"hnsw:space": "cosine"}
+        name, metadata={"hnsw:space": "cosine"}
     )
     for start in range(0, len(chunks), 100):
         batch = chunks[start:start + 100]

@@ -1,13 +1,25 @@
 # ExamSage: AI Exam Preparation Assistant (In Progress)
 
-Ask questions from your own notes and get answers with page numbers.
+Upload your notes, ask an exam question and get a 5 or 10 mark answer from your own notes, with page numbers. If the notes do not have the answer, ExamSage says so and does not guess.
 
-- [x] Read PDFs and split them into overlapping pieces
-- [x] Search by meaning
-- [x] Answers for 5 and 10 marks
-- [x] Website to upload notes and ask questions
-- [x] Find repeated topics in past papers
-- [ ] Test on 30 questions
+![An answer with page numbers](docs/answer.png)
+
+It also reads past question papers, even scanned ones, and lists the topics that repeat.
+
+![Topics that repeat in past papers](docs/topics.png)
+
+## How it works
+
+1. **Read:** `pypdf` reads the notes. Each page is split into pieces of 200 words, and each piece shares 40 words with the next one.
+2. **Search:** each question is searched by meaning (embeddings in ChromaDB) and by exact words (BM25). The two results are joined.
+3. **Answer:** the best pieces go to an LLM on Groq, which must answer only from them and give the page of each point.
+4. **Repeated topics:** RapidOCR reads the question papers. Python code, not the LLM, groups and counts the topics, so the counts are the same every time.
+
+## Test
+
+`evaluate.py` asks 30 questions about a 255 page set of notes: 25 that the notes answer and 5 that they do not.
+
+- [ ] Final test results
 
 ## Run it
 
@@ -18,9 +30,13 @@ Ask questions from your own notes and get answers with page numbers.
 
 The first run downloads a small embedding model (about 80 MB).
 
-Repeated topics need two or more VTU question papers. Scanned papers are read with OCR.
-The topics are found by code in `topics.py`, without an LLM, so the counts are the same every time.
+## Limits
+
+- Notes must have typed text. Question papers can be scanned.
+- Question papers must be in the VTU format.
+- Answers that are spread over many pages can be incomplete.
+- Small power numbers can be lost when the PDF is read, so check formulas in the notes.
 
 ## Built with
 
-Python, FastAPI, ChromaDB, Groq LLM API, RapidOCR, pypdf, HTML, CSS and JavaScript
+Python, FastAPI, ChromaDB, BM25, Groq LLM API, RapidOCR, pypdf, HTML, CSS and JavaScript

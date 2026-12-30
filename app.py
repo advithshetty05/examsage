@@ -14,7 +14,7 @@ from pypdf.errors import DependencyError, PyPdfError
 from answer import NOT_FOUND, write_answer
 from papers import read_papers
 from read_pdf import read_chunks
-from search import build_index, search
+from search import Notes
 from topics import find_topics
 
 MAX_FILE_MB = 20
@@ -60,7 +60,7 @@ def upload_notes(file: UploadFile):
         raise HTTPException(400, "No text was found in this PDF. It may be scanned pages.")
 
     notes_id = uuid4().hex
-    notes_by_id[notes_id] = build_index(chunks, f"notes-{notes_id}")
+    notes_by_id[notes_id] = Notes(chunks, f"notes-{notes_id}")
     return {
         "notes_id": notes_id,
         "pages": len({chunk["page"] for chunk in chunks}),
@@ -74,7 +74,7 @@ def answer_question(body: Question):
     if notes is None:
         raise HTTPException(404, "Please upload your notes again.")
 
-    pieces = search(notes, body.question)
+    pieces = notes.search(body.question)
     answer = ask_ai(write_answer, body.question, body.marks, pieces)
     found = NOT_FOUND not in answer
     sources = [{"page": p["page"], "text": p["text"]} for p in pieces] if found else []

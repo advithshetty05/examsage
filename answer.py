@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 from groq import APIError, Groq
 
 from read_pdf import read_chunks
-from search import build_index, search
+from search import Notes
 
 MODEL = "openai/gpt-oss-120b"
 NOT_FOUND = "This is not in your notes."
@@ -22,8 +22,10 @@ def build_prompt(question, marks, pieces):
         f"Notes:\n{notes}\n\n"
         f"Question ({marks} marks): {question}\n\n"
         f"Write an exam answer of {LENGTH[marks]}. "
-        "Use only the notes above. After each point, write its page like (page 3). "
-        "If the notes have only part of the answer, give that part and say what is missing. "
+        "Use only the notes above, not your own knowledge. "
+        "After each point, write the page where you read it, like (page 3). "
+        "If the notes cover only part of the question, answer that part. Do not comment on what is missing. "
+        "The notes come from a PDF, so powers can look wrong: 231 can mean 2^31. Write them correctly. "
         f'If the notes do not answer the question, reply only: "{NOT_FOUND}" '
         "Use plain text, without tables or markdown symbols."
     )
@@ -56,7 +58,7 @@ if __name__ == "__main__":
         sys.exit("No text found in this PDF. It may be scanned.")
 
     print("Preparing your notes...")
-    notes = build_index(chunks)
+    notes = Notes(chunks)
     client = Groq()
 
     while True:
@@ -68,7 +70,7 @@ if __name__ == "__main__":
             print("Please type 5 or 10.")
             continue
 
-        pieces = search(notes, question)
+        pieces = notes.search(question)
         try:
             answer = write_answer(client, question, marks, pieces)
         except APIError as error:

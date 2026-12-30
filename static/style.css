@@ -5,7 +5,7 @@
   --margin: #d9576b;
   --paper: #fffefa;
   --desk: #e6ecf5;
-  --row: 1.9rem;
+  --row: 30px;
 }
 
 * { box-sizing: border-box; }

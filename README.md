@@ -1,4 +1,4 @@
-# ExamSage: AI Exam Preparation Assistant (In Progress)
+# ExamSage: AI Exam Preparation Assistant
 
 Upload your notes, ask an exam question and get a 5 or 10 mark answer from your own notes, with page numbers. If the notes do not have the answer, ExamSage says so and does not guess.
 
@@ -17,9 +17,19 @@ It also reads past question papers, even scanned ones, and lists the topics that
 
 ## Test
 
-`evaluate.py` asks 30 questions about a 255 page set of notes: 25 that the notes answer and 5 that they do not.
+`evaluate.py` asks 30 questions about a 255 page set of notes: 25 that the notes answer and 5 that they do not. Each answer was then compared with the notes.
 
-- [ ] Final test results
+| Check | First version | Final version |
+|---|---|---|
+| Search found a correct page | 25 of 25 | 25 of 25 |
+| Answer is complete and correct | 15 of 25 | 21 of 25 |
+| Answer has a mistake or a missing part | 8 of 25 | 3 of 25 |
+| No answer, although the notes have one | 2 of 25 | 1 of 25 |
+| Says "This is not in your notes" when it should | 5 of 5 | 5 of 5 |
+
+The first version searched only by meaning. The final version also searches by exact words and reads the text that comes just after each result.
+
+The search was improved with these same questions, so the score can be lower on other notes.
 
 ## Run it
 

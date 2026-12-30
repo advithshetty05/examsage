@@ -6,7 +6,7 @@ Ask questions from your own notes and get answers with page numbers.
 - [x] Search by meaning
 - [x] Answers for 5 and 10 marks
 - [x] Website to upload notes and ask questions
-- [ ] Find repeated topics in past papers
+- [x] Find repeated topics in past papers
 - [ ] Test on 30 questions
 
 ## Run it
@@ -18,6 +18,9 @@ Ask questions from your own notes and get answers with page numbers.
 
 The first run downloads a small embedding model (about 80 MB).
 
+Repeated topics need two or more VTU question papers. Scanned papers are read with OCR.
+The topics are found by code in `topics.py`, without an LLM, so the counts are the same every time.
+
 ## Built with
 
-Python, FastAPI, ChromaDB, Groq LLM API, pypdf, HTML, CSS and JavaScript
+Python, FastAPI, ChromaDB, Groq LLM API, RapidOCR, pypdf, HTML, CSS and JavaScript

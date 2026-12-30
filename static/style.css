@@ -22,6 +22,19 @@ header { max-width: 1120px; margin: 0 auto; padding: 2rem 1.25rem 1.25rem; }
 h1 { margin: 0; font: 700 2.1rem/1.1 Georgia, serif; }
 header p { margin: .35rem 0 0; color: var(--soft); }
 
+nav { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 1.25rem; display: flex; gap: 1.5rem; }
+nav button {
+  padding: .35rem 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--soft);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+nav button[aria-pressed="true"] { border-color: var(--margin); color: var(--ink); }
+
 main {
   max-width: 1120px;
   margin: 0 auto;
@@ -31,6 +44,8 @@ main {
   gap: 1.5rem;
   align-items: start;
 }
+
+main[hidden] { display: none; }
 
 .panel { position: sticky; top: 1.25rem; }
 
@@ -131,6 +146,14 @@ article h2 { font: 700 1.15rem/var(--row) Georgia, serif; overflow-wrap: anywher
 
 summary { cursor: pointer; font-weight: 600; }
 details p { padding-bottom: var(--row); color: var(--soft); overflow-wrap: anywhere; }
+
+.topic { margin-bottom: var(--row); }
+.topic ul { margin: 0; padding: 0; list-style: none; }
+.topic li { position: relative; padding-left: 1rem; overflow-wrap: anywhere; }
+.topic li::before { content: "–"; position: absolute; left: 0; }
+.topic li span { color: var(--soft); }
+.topic .page { display: block; color: inherit; text-align: left; text-decoration: none; }
+.topic .page:hover { color: #2450b8; text-decoration: underline; }
 
 @media (max-width: 800px) {
   main { grid-template-columns: minmax(0, 1fr); }

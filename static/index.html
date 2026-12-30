@@ -13,7 +13,12 @@
     <p>Exam answers from your own notes, with page numbers.</p>
   </header>
 
-  <main>
+  <nav aria-label="Tools">
+    <button type="button" data-view="ask" aria-pressed="true">Ask a question</button>
+    <button type="button" data-view="topics" aria-pressed="false">Repeated topics</button>
+  </nav>
+
+  <main id="ask">
     <section class="panel" aria-label="Your notes and question">
       <label class="drop" id="drop">
         <input type="file" id="file" accept="application/pdf,.pdf">
@@ -41,6 +46,22 @@
     <section class="sheet" aria-label="Answer" aria-live="polite">
       <p class="empty" id="empty">Add your notes, then ask a question. Your answer will be written here.</p>
       <div id="answers"></div>
+    </section>
+  </main>
+
+  <main id="topics" hidden>
+    <section class="panel" aria-label="Your question papers">
+      <label class="drop" id="papers-drop">
+        <input type="file" id="papers" accept="application/pdf,.pdf" multiple>
+        <strong id="papers-name">Choose past papers</strong>
+        <span id="papers-info">VTU question papers, one PDF or many. Scanned papers work too.</span>
+      </label>
+      <p class="message" id="papers-message" role="alert"></p>
+    </section>
+
+    <section class="sheet" aria-label="Repeated topics" aria-live="polite">
+      <p class="empty" id="topics-empty">Add two or more past papers of one subject. Topics that repeat will be listed here.</p>
+      <div id="topic-list"></div>
     </section>
   </main>
 

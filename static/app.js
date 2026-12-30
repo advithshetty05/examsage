@@ -80,17 +80,84 @@ function showAnswer(question, marks, result) {
   $("answers").prepend(article);
 }
 
-$("file").onchange = (event) => uploadNotes(event.target.files[0]);
-$("drop").ondragover = (event) => {
-  event.preventDefault();
-  $("drop").classList.add("over");
-};
-$("drop").ondragleave = () => $("drop").classList.remove("over");
-$("drop").ondrop = (event) => {
-  event.preventDefault();
-  $("drop").classList.remove("over");
-  uploadNotes(event.dataTransfer.files[0]);
-};
+function showView(name) {
+  for (const button of document.querySelectorAll("nav button")) {
+    const active = button.dataset.view === name;
+    button.setAttribute("aria-pressed", active);
+    $(button.dataset.view).hidden = !active;
+  }
+}
+
+async function findTopics(files) {
+  if (!files.length) return;
+  $("papers-message").textContent = "";
+  $("papers-name").textContent = files.length === 1 ? files[0].name : `${files.length} files`;
+  $("papers-info").textContent = "Reading the papers. This can take a minute or two...";
+  $("papers").disabled = true;
+
+  const body = new FormData();
+  for (const file of files) body.append("files", file);
+  try {
+    const result = await send("/api/topics", { body });
+    $("papers-info").textContent = `Read ${result.questions} questions from ${result.papers.length} papers.`;
+    showTopics(result);
+  } catch (error) {
+    $("papers-info").textContent = "Click to choose again";
+    $("papers-message").textContent = error.message;
+  }
+  $("papers").disabled = false;
+  $("papers").value = "";
+}
+
+function showTopics({ topics, papers }) {
+  $("topics-empty").hidden = topics.length > 0;
+  $("topics-empty").textContent = "No topic was repeated in these papers.";
+  $("topic-list").replaceChildren(...topics.map((topic) => {
+    const article = element("article", "topic");
+    const list = element("ul");
+    for (const question of topic.questions) {
+      const item = element("li");
+      const button = element("button", "page", question.text);
+      button.type = "button";
+      button.title = "Use this question";
+      button.onclick = () => {
+        $("question").value = question.text;
+        showView("ask");
+        scrollTo(0, 0);
+      };
+      const marks = question.marks ? `, ${question.marks} marks` : "";
+      item.append(button, element("span", "", `${question.paper}${marks}`));
+      list.append(item);
+    }
+    article.append(
+      element("h2", "", topic.name),
+      element("p", "worth", `In ${topic.papers} of ${papers.length} papers`),
+      list,
+    );
+    return article;
+  }));
+}
+
+function acceptFiles(dropId, inputId, use) {
+  const drop = $(dropId);
+  $(inputId).onchange = (event) => use([...event.target.files]);
+  drop.ondragover = (event) => {
+    event.preventDefault();
+    drop.classList.add("over");
+  };
+  drop.ondragleave = () => drop.classList.remove("over");
+  drop.ondrop = (event) => {
+    event.preventDefault();
+    drop.classList.remove("over");
+    if (!$(inputId).disabled) use([...event.dataTransfer.files]);
+  };
+}
+
+acceptFiles("drop", "file", (files) => uploadNotes(files[0]));
+acceptFiles("papers-drop", "papers", findTopics);
+for (const button of document.querySelectorAll("nav button")) {
+  button.onclick = () => showView(button.dataset.view);
+}
 
 $("form").onsubmit = async (event) => {
   event.preventDefault();
